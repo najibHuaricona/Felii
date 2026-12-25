@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Navidad, Aleyda</title>
+<meta name="claude:search" content="Tarjeta navideña interactiva para Aleyda, con árbol decorado, nieve, luces, deseos para descubrir y villancicos en caja de música.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--noche:#0b1a3a;--cielo:#24386e;--oro:#ffd56b;--rojo:#d8294a;--pino:#1f8a5b;--nieve:#f4f8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(var(--noche),var(--cielo) 60%,var(--noche)) var(--noche);color:var(--nieve);font:500 1.08rem/1.7 Quicksand,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.luces{display:flex;justify-content:space-between;border-top:2px solid #0006;padding:0 4px}
+.luces i{width:12px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:titila 1.4s var(--d) infinite alternate}
+@keyframes titila{to{opacity:.3;box-shadow:none}}
+main{max-width:640px;margin:auto;padding:32px 20px}
+h1{font:400 clamp(3.4rem,15vw,6.5rem)/1.15 "Great Vibes",cursive;color:var(--oro);text-shadow:0 0 24px #ffb83088,0 4px 0 #8a1730}
+button{font:700 1rem Quicksand,sans-serif;border:0;border-radius:40px;padding:13px 24px;background:var(--rojo);color:#fff;cursor:pointer;box-shadow:0 0 22px #d8294a99;margin:6px}
+button:focus-visible,.bola:focus-visible{outline:3px solid #fff}
+svg{width:min(100%,420px);margin:16px auto;display:block;overflow:visible}
+.bola{cursor:pointer;animation:titila 1.8s var(--d,0s) infinite alternate}
+#deseo{min-height:5.2em;font-size:1.25rem;color:var(--oro)}
+.carta{background:var(--nieve);color:#3a1d2a;border:8px double var(--rojo);border-radius:14px;padding:26px 22px;margin-top:24px;box-shadow:0 14px 40px #0008}
+.carta h2{font:400 2.4rem "Great Vibes",cursive;color:var(--rojo)}
+.carta p{margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas></canvas>
+<div class="luces"></div>
+<main>
+<h1>Feliz Navidad, Aleyda</h1>
+<p>Que esta noche brille tanto como tu sonrisa ✨</p>
+<button id="musica">🎵 Encender la música</button>
+<svg viewBox="0 0 300 370" role="img" aria-label="Árbol de Navidad decorado">
+<rect x="132" y="285" width="36" height="45" fill="#7a4a2a"/>
+<g fill="#1f8a5b" stroke="#f4f8ff" stroke-width="3" stroke-linejoin="round">
+<path d="M150 150 270 295Q150 320 30 295Z"/><path d="M150 90 245 220Q150 242 55 220Z"/><path d="M150 40 215 145Q150 162 85 145Z"/></g>
+<g fill="none" stroke="#ffd56b" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"><path d="M100 130Q160 160 196 115"/><path d="M75 205Q160 245 215 175"/><path d="M52 280Q170 320 238 250"/></g>
+<path fill="#ffd56b" d="m150 8 10 24 26 2-20 17 6 26-22-14-22 14 6-26-20-17 26-2z"/>
+<g id="bolas" stroke="#fff" stroke-width="2"></g>
+<g font-size="42" text-anchor="middle"><text x="55" y="345">🎁</text><text x="105" y="355">⛄</text><text x="200" y="355">🎁</text><text x="250" y="345">🦌</text></g>
+</svg>
+<p id="deseo" aria-live="polite">Toca las esferas del árbol: cada una guarda un deseo para ti 🎄</p>
+<div class="carta">
+<h2>Para ti, Aleyda</h2>
+<p>Espero que la pases muy bien con tus seres queridos, entre abrazos largos, risas en la mesa y una cena deliciosa.</p>
+<p>Que nunca te falten la salud, la paz y los motivos para sonreír. Que cada sueño que guardas encuentre su momento, y que el año nuevo te trate tan bonito como te mereces.</p>
+<p>¡Feliz Navidad y un hermoso 2027! 🎅💝</p>
+</div>
+<button id="fiesta">🎆 Lanzar magia navideña</button>
+</main>
+<div class="luces"></div>
+<script>
+document.querySelectorAll('.luces').forEach(l=>{for(let i=0;i<18;i++){const b=document.createElement('i');b.style.setProperty('--c',['#ff4d6d','#ffd56b','#4de3a0','#5ab8ff'][i%4]);b.style.setProperty('--d',(i%4)*.3+'s');l.append(b)}});
+
+const deseos=['Que tu corazón esté siempre calientito 💛','Que la alegría te visite todos los días 😊','Que tengas salud tú y toda tu familia 🙏','Que se cumpla ese sueño que tanto quieres 🌟','Que recibas tanto cariño como el que das 💝','Que el 2027 te llene de buenas sorpresas 🎉','Que no te falten chocolate caliente ni panetón ☕','Eres una luz muy especial, sigue brillando ✨'];
+[[150,110],[120,140],[182,138],[150,185],[105,205],[198,208],[90,275],[150,268],[215,278],[175,238]].forEach(([x,y],i)=>{
+ const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ Object.entries({cx:x,cy:y,r:11,fill:['#d8294a','#ffd56b','#5ab8ff','#c86bff'][i%4],class:'bola',tabindex:0,role:'button','aria-label':'Deseo '+(i+1)}).forEach(a=>c.setAttribute(...a));
+ c.style.setProperty('--d',i*.2+'s');
+ const ver=()=>{deseo.textContent=deseos[i%deseos.length];estallar(innerWidth/2,innerHeight/2,30)};
+ c.onclick=ver;c.onkeydown=e=>{if(e.key==='Enter')ver()};
+ bolas.append(c)});
+
+const cv=document.querySelector('canvas'),g=cv.getContext('2d');
+let W,H,chispas=[];
+const medir=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};medir();onresize=medir;
+const copos=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,f:Math.random()*6}));
+function estallar(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*7,v=Math.random()*5+1;chispas.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:70,e:['✨','❤️','⭐','❄️'][i%4]})}}
+(function anima(t){g.clearRect(0,0,W,H);g.fillStyle='#fffc';
+ for(const c of copos){c.y+=c.r*.35;c.x+=Math.sin(t/900+c.f)*.4;if(c.y>H){c.y=-5;c.x=Math.random()*W}g.beginPath();g.arc(c.x,c.y,c.r,0,7);g.fill()}
+ chispas=chispas.filter(p=>p.t-->0);
+ for(const p of chispas){p.x+=p.vx;p.y+=p.vy;p.vy+=.07;g.globalAlpha=p.t/70;g.font='18px serif';g.fillText(p.e,p.x,p.y)}
+ g.globalAlpha=1;requestAnimationFrame(anima)})(0);
+fiesta.onclick=()=>{for(let i=0;i<5;i++)setTimeout(()=>estallar(Math.random()*W,Math.random()*H*.7,45),i*300)};
+
+// Caja de música: [nota MIDI, duración en tiempos]
+const leer=s=>s.split(' ').map(n=>n.split(':').map(Number));
+const temas=[
+ leer('76:1 76:1 76:2 76:1 76:1 76:2 76:1 79:1 72:1.5 74:.5 76:4 77:1 77:1 77:1.5 77:.5 77:1 76:1 76:1 76:.5 76:.5 76:1 74:1 74:1 76:1 74:2 79:2'),
+ leer('79:1.5 81:.5 79:1 76:3 79:1.5 81:.5 79:1 76:3 86:2 86:1 83:3 84:2 84:1 79:3 81:2 81:1 84:1.5 83:.5 81:1 79:1.5 81:.5 79:1 76:3'),
+ leer('67:1 72:1 72:.5 74:.5 72:.5 71:.5 69:1 69:1 69:1 74:1 74:.5 76:.5 74:.5 72:.5 71:1 67:1 67:1 76:1 76:.5 77:.5 76:.5 74:.5 72:1 69:1 67:.5 67:.5 69:1 74:1 71:1 72:3')];
+let ac,salida,reloj,tema=0,suena=false;
+function campana(m,cuando,vol){const f=440*2**((m-69)/12);[1,3].forEach((h,i)=>{const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f*h;v.gain.setValueAtTime(0,cuando);v.gain.linearRampToValueAtTime(vol/(i*5+1),cuando+.01);v.gain.exponentialRampToValueAtTime(.001,cuando+1.4);o.connect(v).connect(salida);o.start(cuando);o.stop(cuando+1.5)})}
+function tocar(){let t=ac.currentTime+.1;const paso=[.3,.55,.38][tema];
+ temas[tema].forEach(([m,d],i)=>{campana(m,t,.2);if(i%3==0)campana(m-24,t,.09);t+=d*paso});
+ tema=(tema+1)%3;reloj=setTimeout(tocar,(t-ac.currentTime+1.2)*1000)}
+musica.onclick=()=>{suena=!suena;
+ if(suena){ac=new (window.AudioContext||window.webkitAudioContext)();salida=ac.createGain();salida.connect(ac.destination);tocar();estallar(W/2,H/3,60)}
+ else{clearTimeout(reloj);ac.close()}
+ musica.textContent=suena?'🔇 Pausar la música':'🎵 Encender la música'};
+</script>
+</body>
+</html>
